@@ -1,14 +1,19 @@
 export const Footer = () => {
-
     return (
-        <footer className="absolute bottom-0 left-0 right-0 items-center rounded-lg shadow m-4 dark:bg-gray-800">
-            <div className="relative w-full text-center mx-auto max-w-screen-xl p-4 md:flex md:items-center md:justify-between">
-                <span className="text-sm text-gray-500 dark:text-gray-400">
-                    Built with React © 2025
+        <footer className="mt-auto w-full border-t border-[var(--border)] bg-[var(--surface)]">
+            <div className="mx-auto flex w-full max-w-screen-xl flex-col items-center justify-between gap-3 px-6 py-5 md:flex-row lg:px-8">
+                <span className="text-sm text-[var(--foreground-muted)]">
+                    Built with React © {new Date().getFullYear()}
                 </span>
-                <ul className="flex flex-wrap pt-2 md:pt-0 items-center justify-center text-sm font-medium text-gray-500 dark:text-gray-400 sm:mt-0">
+                <ul className="flex items-center gap-5 text-[var(--foreground-muted)]">
                     <li>
-                        <a href='https://github.com/KelvinYippy' target='_blank' className="items-center justify-center flex mx-3">
+                        <a
+                            href="https://github.com/KelvinYippy"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="GitHub"
+                            className="transition-colors hover:text-[var(--accent)]"
+                        >
                             <svg 
                                 className="h-8 w-8"
                                 viewBox="0 0 24 24"
@@ -25,7 +30,13 @@ export const Footer = () => {
                         </a>
                     </li>
                     <li>
-                        <a href="https://www.linkedin.com/in/kelvin-yip7/" target='_blank' className="items-center justify-center flex mx-3">
+                        <a
+                            href="https://www.linkedin.com/in/kelvin-yip7/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="LinkedIn"
+                            className="transition-colors hover:text-[var(--accent)]"
+                        >
                             <svg 
                                 className="h-8 w-8"  
                                 viewBox="0 0 24 24"  
@@ -44,6 +55,5 @@ export const Footer = () => {
                 </ul>
             </div>
         </footer>
-    )
-
-}
+    );
+};

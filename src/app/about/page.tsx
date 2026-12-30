@@ -1,20 +1,55 @@
 import Image from 'next/image'
 import headshot from '@/../public/headshot.jpeg'
 
+const ABOUT_ME_BIO = "Hi, I'm Kelvin. I'm a fullstack software engineer and a graduate of Yale University, where I studied Computer Science. I am currently building EMR technologies for clinicians to save lives. I enjoy solving challenging problems and exploring new technologies."
+const CONTACT_BIO = "Interested in connecting? Feel free to reach out through my socials below."
+
 const About = () => {
 
     return (
-        <main className='flex flex-col lg:flex-row h-4/5 items-center justify-center p-3 sm:p-6 md:p-24 '>
-            <div className='w-full lg:w-6/12 flex items-center justify-center'>
+        <main className='mx-auto
+            flex
+            min-h-[75vh]
+            w-full
+            max-w-6xl
+            flex-col
+            items-center
+            justify-center
+            gap-10
+            px-6
+            py-16
+            md:px-12
+            lg:flex-row
+            lg:gap-16
+            lg:px-16'
+        >
+            <div className='w-full lg:w-2/5 flex items-center justify-center'>
                 <Image
                     src={headshot}
                     alt='Kelvin Headshot'
-                    className='rounded-full object-cover w-60 h-60 md:w-80 md:h-80'
+                    className='rounded-2xl object-cover w-60 h-60 md:w-80 md:h-80'
                 />
             </div>
-            <div className='w-full lg:w-6/12 flex items-center justify-center'>
-                <div className='text-center text-xl font-400 rounded-lg text-black shadow m-4 dark:bg-gray-200 p-6'>
-                    Hi! My name is Kelvin Yip and I am a senior at Yale University majoring in Computer Science. I am interested in full-time software engineering and technical research opportunities. Please feel free to contact me with the socials at the bottom of my site for any opportunities.
+            <div className='flex w-full flex-col gap-8 lg:w-3/5'>
+                <p className="
+                    text-base
+                    leading-8
+                    text-[var(--foreground-muted)]
+                    md:text-lg
+                ">
+                    {ABOUT_ME_BIO}
+                </p>
+                 <div className="
+                    border-t
+                    border-[var(--border)]
+                    pt-5
+                ">
+                    <p className="
+                        text-sm
+                        text-[var(--foreground-muted)]
+                    ">
+                        {CONTACT_BIO}
+                    </p>
                 </div>
             </div>
         </main>

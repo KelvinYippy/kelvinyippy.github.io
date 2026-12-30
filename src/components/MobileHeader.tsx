@@ -1,60 +1,111 @@
-import { NAVIGATION } from '@/app/constants';
-import React, { useState, useEffect } from 'react';
+
+"use client";
+
+import { NAVIGATION } from "@/app/constants";
+import React, { useState, useEffect } from "react";
 
 export const MobileHeader = () => {
-  const [isOpen, setIsOpen] = useState(false);
+    const [isOpen, setIsOpen] = useState(false);
 
-  useEffect(() => {
-    const closeMenu = () => {
-      setIsOpen(false);
+    useEffect(() => {
+        const closeMenu = () => setIsOpen(false);
+        if (isOpen) {
+            document.addEventListener("click", closeMenu);
+        }
+        return () => document.removeEventListener("click", closeMenu);
+    }, [isOpen]);
+
+    const toggleMenu = () => setIsOpen((prev) => !prev);
+
+    const stopPropagation = (e: React.MouseEvent<HTMLDivElement, MouseEvent>) => {
+        e.stopPropagation();
     };
 
-    if (isOpen) {
-      document.addEventListener('click', closeMenu);
-    }
+    return (
+        <div className="md:hidden">
+            <button
+                onClick={toggleMenu}
+                aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
+                aria-expanded={isOpen}
+                className="text-[var(--foreground-muted)] transition-colors hover:text-[var(--accent)] focus:outline-none"
+            >
+                {isOpen ? (
+                <svg
+                    className="h-6 w-6"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                >
+                    <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth="2"
+                        d="M6 18L18 6M6 6l12 12"
+                    />
+                </svg>
+                ) : (
+                <svg
+                    className="h-6 w-6"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                >
+                    <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth="2"
+                        d="M4 6h16M4 12h16M4 18h16"
+                    />
+                </svg>
+                )}
+            </button>
 
-    return () => {
-      document.removeEventListener('click', closeMenu);
-    };
-  }, [isOpen]);
+            {isOpen && (
+                <div
+                    onClick={stopPropagation}
+                    className="fixed right-0 top-0 z-50 h-screen w-64 border-l border-[var(--border)] bg-[var(--surface)] px-6 py-6 shadow-lg"
+                >
+                    <div className="mb-8 flex justify-end">
+                        <button
+                            onClick={() => setIsOpen(false)}
+                            aria-label="Close navigation menu"
+                            className="text-[var(--foreground-muted)] transition-colors hover:text-[var(--accent)]"
+                        >
+                            <svg
+                                className="h-6 w-6"
+                                fill="none"
+                                stroke="currentColor"
+                                viewBox="0 0 24 24"
+                                aria-hidden="true"
+                            >
+                                <path
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                    strokeWidth="2"
+                                    d="M6 18L18 6M6 6l12 12"
+                                />
+                            </svg>
+                        </button>
+                    </div>
 
-  const toggleMenu = () => {
-    setIsOpen(!isOpen);
-  };
-
-  const stopPropagation = (e: React.MouseEvent<HTMLDivElement, MouseEvent>) => {
-    e.stopPropagation();
-  };
-
-  return (
-    <div className="md:hidden">
-      <div className="block">
-        <button onClick={toggleMenu} className="text-gray-500 focus:outline-none focus:text-gray-700">
-          <svg className="h-6 w-6 fill-current" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-            <path fillRule="evenodd" d="M2 6h20v2H2zm0 7h20v2H2zm0 7h20v2H2z"/>
-          </svg>
-        </button>
-      </div>
-      {isOpen && (
-        <div onClick={stopPropagation} className="bg-white shadow-md fixed top-0 right-0 z-50 w-64 px-6 py-4 transform transition duration-200 ease-in-out">
-          <ul className="space-y-4 text-right">
-            {
-              NAVIGATION.map((item) => (
-              <li key={item.name}>
-                <a href={item.href} {...item.rest} className="text-sm font-semibold leading-6 text-gray-900 transition ease-in-out delay-100 hover:scale-110">
-                  {item.name}
-                </a>
-              </li>
-              ))
-            }
-          </ul>
-          <button onClick={toggleMenu} className="absolute top-0 leftt-0 mt-2 mr-2 text-gray-500 focus:outline-none focus:text-gray-700">
-            <svg className="h-6 w-6 fill-current" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-              <path fillRule="evenodd" d="M6.293 6.293a1 1 0 0 1 1.414 0L12 10.586l4.293-4.293a1 1 0 1 1 1.414 1.414L13.414 12l4.293 4.293a1 1 0 0 1-1.414 1.414L12 13.414l-4.293 4.293a1 1 0 0 1-1.414-1.414L10.586 12 6.293 7.707a1 1 0 0 1 0-1.414z"/>
-            </svg>
-          </button>
+                    <ul className="space-y-6 text-right">
+                        {NAVIGATION.map((item) => (
+                            <li key={item.name}>
+                                <a
+                                    href={item.href}
+                                    {...item.rest}
+                                    onClick={() => setIsOpen(false)}
+                                    className="text-sm font-medium text-[var(--foreground-muted)] transition-colors hover:text-[var(--accent)]"
+                                >
+                                    {item.name}
+                                </a>
+                            </li>
+                        ))}
+                    </ul>
+                </div>
+            )}
         </div>
-      )}
-    </div>
-  );
+    );
 };

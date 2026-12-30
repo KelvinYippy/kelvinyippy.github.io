@@ -3,31 +3,62 @@
 @tailwind utilities;
 
 :root {
-  --foreground-rgb: 0, 0, 0;
-  --background-start-rgb: 214, 219, 220;
-  --background-end-rgb: 255, 255, 255;
+    color-scheme: light;
+
+    --background: #F5F2EB;
+    --surface: #FFFEFA;
+    --surface-muted: #ECE8DF;
+
+    --foreground: #252923;
+    --foreground-muted: #73766D;
+
+    --accent: #82917B;
+    --accent-hover: #687A63;
+
+    --border: #DED8CA;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --foreground-rgb: 255, 255, 255;
-    --background-start-rgb: 0, 0, 0;
-    --background-end-rgb: 0, 0, 0;
-  }
+[data-theme="dark"] {
+    color-scheme: dark;
+
+    --background: #20241F;
+    --surface: #292F28;
+    --surface-muted: #30372F;
+
+    --foreground: #F1EFE7;
+    --foreground-muted: #B0B5A9;
+
+    --accent: #A1B397;
+    --accent-hover: #B5C5AA;
+
+    --border: #41483E;
 }
 
-body {
-  color: rgb(var(--foreground-rgb));
-  background: linear-gradient(
-      to bottom,
-      transparent,
-      rgb(var(--background-end-rgb))
-    )
-    rgb(var(--background-start-rgb));
-}
+@layer base {
+    * {
+        box-sizing: border-box;
+    }
 
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
-  }
+    html {
+        min-height: 100%;
+    }
+
+    body {
+        min-height: 100vh;
+        margin: 0;
+        background-color: var(--background);
+        color: var(--foreground);
+        transition:
+            background-color 200ms ease,
+            color 200ms ease;
+    }
+
+    a {
+        color: inherit;
+        text-decoration: none;
+    }
+
+    button {
+        cursor: pointer;
+    }
 }

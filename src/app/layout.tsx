@@ -1,28 +1,34 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
 import "./globals.css";
+
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 
-const inter = Inter({ subsets: ["latin"] });
+import { Inter } from "next/font/google";
+
+const inter = Inter({
+    subsets: ["latin"],
+});
 
 export const metadata: Metadata = {
-  title: "Kelvin Yip",
-  description: "Portfolio of Kelvin Yip",
+    title: "Kelvin Yip",
+    description: "Software engineer and developer portfolio.",
 };
 
 export default function RootLayout({
-  children,
+    children,
 }: Readonly<{
-  children: React.ReactNode;
+    children: React.ReactNode;
 }>) {
-  return (
-    <html lang="en">
-      <body className={`${inter.className} h-screen`}>
-        <Header/>
-        {children}
-        <Footer/>
-      </body>
-    </html>
-  );
+    return (
+        <html lang="en">
+            <body className={`${inter.className} min-h-screen flex flex-col`}>
+                <Header />
+                <main className="flex-1 w-full">
+                    {children}
+                </main>
+                <Footer />
+            </body>
+        </html>
+    );
 }
